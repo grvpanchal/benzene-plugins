@@ -29,7 +29,11 @@ Then say "set up benzene in this project". The plugin installs the `benzene-agen
 The other CLIs, and every command: [plugins/benzene/README.md](plugins/benzene/README.md). The guide:
 [benzene-agent.org/guide](https://benzene-agent.org/guide/).
 
+If it is useful to you, star this repository: it is how other people find it.
+
 ## This repository
 
-It is generated from Benzene's own repository, so a pull request here would be overwritten; open an issue instead. The
-terms are in [LICENSE](LICENSE).
+It is generated from Benzene's own repository, so a pull request here would be overwritten; open an issue instead.
+
+The plugin is free to install and use, at work too; it may not be resold. The terms are in [LICENSE](LICENSE). The
+`benzene-agent` package has its own.

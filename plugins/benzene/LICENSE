@@ -1,0 +1,49 @@
+Benzene Plugin License 1.0
+
+Copyright (c) 2026 Benzene Agent. All rights reserved except as granted below.
+
+"The Plugin" is the content of this repository and of the plugin folder
+shipped with the benzene-agent package: its skills, commands, manifests,
+documentation and logo.
+
+1. What you may do, free of charge
+
+   - Install and use the Plugin, for yourself or for your organisation,
+     including at work and in commercial projects.
+   - Make the copies you need to do that, including committing the Plugin to
+     a project so that everyone who works on it has it.
+   - Change your copies for your own use.
+   - Share unmodified copies free of charge, with this license included.
+
+   What you make while using the Plugin is yours. This license makes no claim
+   on it.
+
+2. What you may not do without written permission
+
+   - Sell, rent or sublicense the Plugin, or charge for access to it, alone
+     or as part of another product or service.
+   - Distribute a modified version of the Plugin. Forking this repository on
+     GitHub to propose a change to it is allowed.
+   - Remove this license or the copyright notice.
+   - Use the Benzene name or logo to present your own product as Benzene's,
+     or as endorsed by Benzene.
+
+3. What this license does not cover
+
+   The benzene-agent package that the Plugin installs and operates, and the
+   services at benzene-agent.org, have their own terms. Other software the
+   Plugin works with has its own license.
+
+4. Ending
+
+   These permissions end if you break this license and do not put it right
+   within 30 days of being told. They do not end otherwise for the version you
+   have.
+
+5. No warranty
+
+   THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW
+   ALLOWS, THE AUTHORS AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM THE PLUGIN OR ITS USE.

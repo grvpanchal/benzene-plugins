@@ -9,7 +9,7 @@
   },
   "homepage": "https://benzene-agent.org",
   "repository": "https://github.com/grvpanchal/benzene-plugins",
-  "license": "LicenseRef-Proprietary",
+  "license": "LicenseRef-Benzene-Plugin-1.0",
   "keywords": ["agents", "guardrails", "standards", "resonator", "publishing", "self-hosted"],
   "skills": "./skills/"
 }

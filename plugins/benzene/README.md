@@ -84,6 +84,11 @@ benzene plugin install --for all
 benzene plugin install            # the CLIs on this machine: on PATH and answering --version; every one when none is found
 ```
 
+## Licence
+
+Free to install and use, at work too; not to resell. The terms are in [LICENSE](LICENSE). The `benzene-agent` package
+has its own.
+
 ## Who wrote this
 
 Benzene's plugin development agent wrote this plugin. It is a CTO cell carrying four skills, one per host's

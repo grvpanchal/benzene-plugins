@@ -1,28 +1,49 @@
-Benzene Agent — Proprietary License
+Benzene Plugin License 1.0
 
-All rights reserved.
+Copyright (c) 2026 Benzene Agent. All rights reserved except as granted below.
 
-This software and associated documentation files (the "Software") are the
-proprietary property of Benzene Agent and its licensors. All rights, title,
-and interest in and to the Software, including all copyright, patent, trade
-secret, and other intellectual property rights, are and shall remain solely
-with Benzene Agent.
+"The Plugin" is the content of this repository and of the plugin folder
+shipped with the benzene-agent package: its skills, commands, manifests,
+documentation and logo.
 
-This is a proprietary license. No open-source or reciprocal license terms
-apply to the Software.
+1. What you may do, free of charge
 
-Except as expressly permitted in a written agreement with Benzene Agent, no
-right is granted to use, copy, modify, merge, publish, distribute,
-sublicense, or sell copies of the Software, or to permit persons to whom the
-Software is furnished to do so.
+   - Install and use the Plugin, for yourself or for your organisation,
+     including at work and in commercial projects.
+   - Make the copies you need to do that, including committing the Plugin to
+     a project so that everyone who works on it has it.
+   - Change your copies for your own use.
+   - Share unmodified copies free of charge, with this license included.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS.
+   What you make while using the Plugin is yours. This license makes no claim
+   on it.
 
-Commercial offer: the hosted tier and support are the commercial offerings of
-Benzene Agent. Access to the hosted tier and to support requires a separate
-paid agreement with Benzene Agent.
+2. What you may not do without written permission
+
+   - Sell, rent or sublicense the Plugin, or charge for access to it, alone
+     or as part of another product or service.
+   - Distribute a modified version of the Plugin. Forking this repository on
+     GitHub to propose a change to it is allowed.
+   - Remove this license or the copyright notice.
+   - Use the Benzene name or logo to present your own product as Benzene's,
+     or as endorsed by Benzene.
+
+3. What this license does not cover
+
+   The benzene-agent package that the Plugin installs and operates, and the
+   services at benzene-agent.org, have their own terms. Other software the
+   Plugin works with has its own license.
+
+4. Ending
+
+   These permissions end if you break this license and do not put it right
+   within 30 days of being told. They do not end otherwise for the version you
+   have.
+
+5. No warranty
+
+   THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW
+   ALLOWS, THE AUTHORS AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM THE PLUGIN OR ITS USE.
