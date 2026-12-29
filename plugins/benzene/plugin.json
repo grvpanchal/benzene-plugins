@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "benzene",
+  "displayName": "Benzene",
+  "description": "Onboard and operate Benzene from your coding CLI: research the competition per office, heal agent cells against the standard it sets, publish gradually with granted access, evolve on feedback once an audience exists; /benzene:bza hands part of a request to the organisation's COO and does the rest here.",
+  "version": "0.1.0",
+  "author": {
+    "name": "grvpanchal",
+    "url": "https://github.com/grvpanchal"
+  },
+  "logo": "./logo.svg",
+  "suggestedPrompts": [
+    "Set up Benzene in this project",
+    "Research the competition for my purpose and write the standard",
+    "Heal my agent cells against the standard"
+  ],
+  "category": "Developer Tools",
+  "keywords": ["agents", "guardrails", "standards", "resonator", "publishing", "self-hosted"],
+  "homepage": "https://benzene-agent.org",
+  "repository": "https://github.com/grvpanchal/benzene-plugins",
+  "license": "LicenseRef-Proprietary"
+}

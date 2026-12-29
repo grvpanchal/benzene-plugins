@@ -1,0 +1,22 @@
+{
+  "name": "benzene",
+  "displayName": "Benzene",
+  "version": "0.1.0",
+  "description": "Onboard and operate Benzene from your coding CLI: research the competition per office, heal agent cells against the standard it sets, publish gradually with granted access, evolve on feedback once an audience exists; /benzene:bza hands part of a request to the organisation's COO and does the rest here.",
+  "author": {
+    "name": "grvpanchal",
+    "url": "https://github.com/grvpanchal"
+  },
+  "homepage": "https://benzene-agent.org",
+  "repository": "https://github.com/grvpanchal/benzene-plugins",
+  "license": "LicenseRef-Proprietary",
+  "icon": "./logo.png",
+  "keywords": [
+    "agents",
+    "guardrails",
+    "standards",
+    "resonator",
+    "publishing",
+    "self-hosted"
+  ]
+}

@@ -1,0 +1,156 @@
+# benzene-standards.yaml: what the competition does, per office, as bars the cells heal against.
+# Written from the six research reports (.benzene/standards/<office>.md). `benzene standards <file>` must say
+# "the standard is sound" before `bza` uses it: every bar needs a statement, a target, a competitor's
+# value and a source URL; a channel that costs money needs a monthly budget.
+purpose: "<one sentence: what to build and how it earns>"
+researched: "<YYYY-MM-DD>"                 # quoted: unquoted, YAML reads a date, not text
+by: <claude code | codex | opencode>
+competitors:                                 # at least three; prefer those with a company or a sustained team behind
+  - {name: <Name>, behind: <company / team / one person + sponsors>, url: "https://...", since: "<year>"}
+offices:
+  cto:
+    summary: "<one line: the technical standard>"
+    report: .benzene/standards/cto.md
+    scale: {cells: 2, reason: <core and docs are separate build surfaces>}   # step 4a of the skill
+    every: 1                                 # resonator cycles between routines
+    bars:
+      - name: gzipped-size                   # a short slug
+        statement: <one sentence a stranger could check>
+        target: "<= 10240 B gzipped"
+        competitors: {<Name>: "<value observed>"}   # names from competitors: above; a rule or a vendor (Gmail's clip) goes in the value
+        sources: ["https://..."]                    # quote every URL: a ? or # inside [ ] breaks the YAML
+        when: heal                           # heal | publish | audience
+        check: {type: size, name: "verify:size", files: ["dist/*.min.css"], max_bytes: 10240, gzip: true}
+        # a command check names the files it reads (files:), so the proof can spoil them and `--prove` can say ✓; a check that only
+        # tests that files exist is a layout check, which the proof can spoil too:
+        #   check: {type: command, name: "verify:tokens", cwd: ".", files: ["dist/x.css"], command: [node, -e, "<a script that exits 1 on a bad file>"]}
+        #   check: {type: layout, name: "verify:dist", require: ["dist/*.min.css", "dist/index.html"]}
+      - name: changelog-per-release
+        statement: every release has a dated changelog entry
+        target: "yes"
+        competitors: {<Name>: "yes"}
+        sources: ["https://..."]
+        check: {type: file_pattern, name: "verify:changelog", file: CHANGELOG.md, pattern: "(?m)^## \\d{4}-\\d{2}-\\d{2}"}   # a dated heading per entry
+      - name: browser-support-policy
+        statement: the supported browsers are written down
+        target: "yes"
+        competitors: {<Name>: "<policy>"}
+        sources: ["https://..."]
+        # no check: a human judges; the report says so
+    channels:                                # kind: code, package, article, post, video, email, site or other
+      # pushes with GITHUB_TOKEN from the daemon's environment through a credential helper: the empty helper first
+      # clears the host's own helpers (a `store` helper would write the token to a file), then the inline one
+      # answers git with the variable; without it the item is held and the CEO asked once (a host that pushes
+      # nothing never sets it). An SSH remote never consults helpers: `bza --grant github` instead.
+      - {name: github, kind: code, office: cto, material: ["CHANGELOG.md"], access_env: GITHUB_TOKEN, per_cycle: 1,
+         publish: [git, -c, "credential.helper=", -c, "credential.helper=!f() { echo username=x-access-token; echo password=$GITHUB_TOKEN; }; f", push, origin, HEAD]}
+      - {name: npm, kind: package, office: cto, material: ["package.json"], access_env: NPM_TOKEN, publish: [npm, publish], per_cycle: 1}
+  coo:
+    summary: <how the organisation is run>
+    report: .benzene/standards/coo.md
+    scale: {cells: 1, reason: one plan, one voice}
+    every: 1
+    bars:
+      - name: roadmap
+        statement: ROADMAP.md names the next three releases
+        target: "3 releases"
+        competitors: {<Name>: "<value>"}
+        sources: ["https://..."]
+        check: {type: file_pattern, name: "verify:roadmap", file: ROADMAP.md, pattern: "(?s)(##[^#]*){3}"}
+  cmo:
+    summary: <the marketing standard>
+    report: .benzene/standards/cmo.md
+    scale: {cells: 1, reason: one content format to start}
+    every: 3
+    bars:
+      - name: post-front-matter
+        statement: every post states its channel, date, claim and the source of the claim
+        target: "yes"
+        competitors: {<Name>: "<value>"}
+        sources: ["https://..."]
+        when: publish
+        check: {type: sections, name: "verify:post", files: ["marketing/posts/*.md"], front_matter: [channel, date, claim, source]}
+      # every kind of work has its instrument (benzene instruments lists the forty-two; use one the daemon's host has or can install):
+      #   a post within its channel:  check: {type: message, name: "verify:x-limit", files: ["marketing/posts/x-*.md"], max_chars: 280, require: ["https?://"]}
+      #   an article a reader finishes: check: {type: prose, name: "verify:article", files: ["marketing/articles/*.md"], min_words: 600, max_words: 1500, max_grade: 9, forbid: [delve, "game-changer"]}
+      #   spelling and links:          check: {type: spelling, name: "verify:spelling", files: ["marketing/**/*.md"]}  ·  {type: links, name: "verify:links", files: ["marketing/**/*.md"]}
+      #   an image's pixels:           check: {type: image, name: "verify:media-size", files: ["marketing/media/*.png"], formats: [png, webp], min_width: 1200, aspect: "16:9", max_bytes: 500000}
+      #   a recording's form:          check: {type: media, name: "verify:video", files: ["marketing/video/*.mp4"], formats: [mp4], min_width: 1080}   (no length: a video runs as long as it needs)
+      - name: profile                   # the identity the room's channel replicas are drawn from (the CMO fills marketing/profile.md)
+        statement: marketing/profile.md states the name, handle, bio, link, an avatar image in the workspace, the cover line and the about text
+        target: "yes"
+        competitors: {<Name>: "<how the competitor presents itself: account, mark, followers>"}
+        sources: ["https://..."]
+        when: publish
+        check: {type: sections, name: "verify:profile", files: ["marketing/profile.md"], front_matter: [name, handle, bio, link, avatar, header, about]}
+      - name: media-design              # the post images judged as a reader sees them: a vision model scores the design, not the file's existence
+        statement: every post image reads as a designed card, one focal visual, one headline, safe margins and a consistent palette
+        target: "every image under marketing/media scores at least 0.7 with the vision judge"
+        competitors: {<Name>: "<how the competitor's posts look: a line illustration, a product scene, a short video>"}
+        sources: ["https://..."]
+        # skill: post-media               # name the skill that owns it once the CMO has one: its facets keep the bar after a bifurcation
+        check: {type: image_judge, name: "verify:media-design", cwd: ".", files: ["marketing/media/*.svg", "marketing/media/*.png"], min_score: 0.7,
+                context: "<the channels the images are for and the brand in one line>"}
+    channels:
+      - {name: bluesky, kind: post, office: cmo, material: ["marketing/posts/bluesky-*.md"], access_env: BLUESKY_APP_PASSWORD,
+         publish: [python, scripts/post_bluesky.py, "{path}"], per_cycle: 1, budget_usd_month: 0}
+      - {name: devto, kind: article, office: cmo, material: ["marketing/articles/*.md"], access_env: DEVTO_API_KEY,
+         publish: [python, scripts/post_devto.py, "{path}"], per_cycle: 1}
+      - {name: newsletter, kind: email, office: cmo, material: ["marketing/newsletter/*.md"]}   # no command: the CEO posts by hand
+  cxo:
+    summary: <how they listen>
+    report: .benzene/standards/cxo.md
+    scale: {cells: 1, reason: one feedback log}
+    every: 3
+    bars:
+      - name: feedback-log
+        statement: every piece of feedback is logged with a source and a response
+        target: "yes"
+        competitors: {<Name>: "<value>"}
+        sources: ["https://..."]
+        when: audience
+        check: {type: sections, name: "verify:feedback-log", files: ["experience/feedback-log.md"], required_sections: ["## Sources", "## Responses"]}
+  cfo:
+    summary: <how they earn>
+    report: .benzene/standards/cfo.md
+    scale: {cells: 1, reason: one pricing page}
+    every: 3
+    bars:
+      - name: pricing-tiers
+        statement: the pricing page has three tiers with a licence unit each
+        target: "3 tiers"
+        competitors: {<Name>: "<prices>"}
+        sources: ["https://..."]
+        check: {type: sections, name: "verify:pricing", files: ["finance/pricing.md"], required_sections: ["## Tiers", "## Licence"]}
+      # the numbers' own instruments: a projection whose totals add up  check: {type: arithmetic, name: "verify:projection", file: finance/projection.md, expressions: ["revenue - cost == profit"]}
+      #   (arithmetic takes the names from the document's first fenced yaml block, `revenue: 1200`, or from a table row labelled in its first cell;
+      #   a table whose columns are named revenue, cost, profit gives it no names)
+      #   an export's shape  check: {type: data, name: "verify:ledger-export", file: finance/exports/ledger.csv, min_rows: 1, require: [date, amount, currency], not_null: [amount]}
+      #   a deck as a reader opens it  check: {type: document, name: "verify:deck", files: ["investors/deck.pptx"], slides: [8, 15], require: [Team, Ask]}
+  cio:
+    summary: <how they got seeded>
+    report: .benzene/standards/cio.md
+    scale: {cells: 1, reason: one pitch}
+    every: 5
+    bars:
+      - name: pitch-sections
+        statement: the pitch carries problem, why now, traction, ask and use of funds
+        target: "yes"
+        competitors: {<Name>: "<value>"}
+        sources: ["https://..."]
+        check: {type: sections, name: "verify:pitch", files: ["investors/pitch.md"],
+                required_sections: ["## Problem", "## Why now", "## Traction", "## Ask", "## Use of funds"]}
+showcase:                                    # the viability presentation of the purpose: built by the CTO, advertised by the CMO
+  kind: site                                 # site | demo | gallery | video | document
+  what: "<one sentence: what it shows, and how it uses the product itself>"
+  build: [npm, run, docs]                    # the command that produces it, run in the workspace
+  index: site/index.html                     # must exist once built
+  must_use: ["<the product's own artefact the index must reference, e.g. its stylesheet>"]
+  pages: ["site/components/*.html"]          # further files that must exist
+  sources: ["docs/**"]                       # what it is rendered from: the CTO's build may not rewrite these (a skill that writes them sets protected: [])
+  skill: docs-site                           # the CTO skill that builds it: only cells carrying it are held to verify:showcase (unset: every CTO cell)
+  publish: github                            # the channel (above) that puts it online once the CEO grants access
+audience:                                    # when feedback starts to steer; until then the CXO sits its cycles out
+  metric: weekly_downloads                   # reported with `bza --metric weekly_downloads=<n>` from a real instrument
+  at_least: 1000
+  why: "<from the CXO report: what the competitors had when feedback began to shape them>"

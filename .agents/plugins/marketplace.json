@@ -1,0 +1,20 @@
+{
+  "name": "benzene",
+  "interface": {
+    "displayName": "Benzene"
+  },
+  "plugins": [
+    {
+      "name": "benzene",
+      "source": {
+        "source": "local",
+        "path": "./plugins/benzene"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

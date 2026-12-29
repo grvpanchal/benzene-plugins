@@ -1,0 +1,58 @@
+# benzene-org.yaml: one purpose, six offices founded in order by the record. The CTO's genome is benzene.yaml.
+name: <project-name>
+purpose: |
+  <one sentence: what to build and how it earns>
+standards: benzene-standards.yaml      # the researched standard (step 4 of the skill): its checkable heal bars join every office's guardrail
+scale: c-suite
+# the organisation's own top coder: the coding CLI the resonator runs on the daemon's host for a bar no cell has a skill
+# for; it writes skills/<skill>/SKILL.md beside this file and the organisation founds the cluster. claude where Claude
+# Code is installed on that host; otherwise {cli: opencode, model: openrouter/qwen/qwen3-coder}, or with OPENCODE_API_KEY
+# on the host {cli: opencode, model: opencode/glm-5.3-flash-free} (OpenCode's free models serve its own CLI)
+coder: {cli: claude, max_per_cycle: 1, timeout_s: 1800, retry_cycles: 3}
+design_offices: true                   # the evolver specialises each chartered office for this purpose
+# every office the standard gives bars to is founded at the first cycle: its bars are its blueprint. A founded_when
+# rule only applies to an office the standard leaves without bars (set this false to go by the rules alone)
+found_from_blueprint: true
+offices:
+  - office: cto
+    manifest: benzene.yaml
+  - office: coo
+    founded_when: {after: cto, stage: healed}
+  - office: cmo
+    founded_when: {after: coo, verified_tasks: 1}
+  - office: cxo
+    founded_when: {milestone: launch}
+  - office: cfo
+    founded_when: {any_metric: {revenue_usd: 1, investment_usd: 1}}
+  - office: cio
+    founded_when: {any_metric: {users: 100, satisfaction: 0.7}}
+models:                                # copy the models block of benzene.yaml here
+  - {role: primary, provider: <provider>, id: <model>, api_key_env: <KEY_ENV>, price_per_mtok: [<in>, <out>]}
+  - {role: judge,   provider: <provider>, id: <model>, api_key_env: <KEY_ENV>, price_per_mtok: [<in>, <out>]}
+  - {role: evolver, provider: <provider>, id: <stronger model>, api_key_env: <KEY_ENV>, price_per_mtok: [<in>, <out>]}
+  # - {role: decider, provider: openrouter, id: typesafe/jev-router, api_key_env: OPENROUTER_API_KEY}   # Jev: which office takes an instruction
+  # OpenCode Go (OPENCODE_API_KEY): Kimi K2.7 Code on the subscription, as a role's model or as every role's fallback_models
+  # once OpenRouter's free day cap is met; it takes temperature 1 alone and asks for one x-opencode-session per session
+  # - {role: primary, provider: openai_compatible, base_url: "https://opencode.ai/inference/go/openai/v1", id: kimi-k3,
+  #    api_key_env: OPENCODE_API_KEY, headers: {x-opencode-session: "{session}"}, temperature: 1.0, price_per_mtok: [0, 0]}
+# spores: {max: 2}                     # a task that finds its cell busy runs at once on a copy of the cell led by the
+                                       # cell's first fallback model, and the copy is dropped: for a series of like
+                                       # tasks at one cell. Off unless set (also on one office); it needs worktree runs
+                                       # (resonator.worktree) and max within that model's free slots
+guardrail: {min_chars: 20, max_cost_usd: 0.50, value_usd: 0.05, pass_threshold: 0.70}
+board: {kind: local}                   # or {kind: linear, team: XYZ}
+evaluations:
+  cxo: {format: user_panel, every: 3}     # a panel of users and makers judges the experience from the record, every 3 cycles (on the CXO's routine)
+  cio: {format: investor_panel, every: 5} # a panel of investors judges the ask every 5 cycles; their offers are investment_usd
+resonator:
+  require_stage: healing               # every founded office works from its first cycle (healed: chartered offices wait until proven)
+  approve: [feature]
+  decisions: []                        # the CEO's standing decisions, in words: what the organisation does not do, whatever
+                                       # the evaluations ask for (e.g. "the repository stays private until the CEO opens it");
+                                       # the COO reads them every cycle, with every rejection and its reason, and never proposes against them
+  monitor_cycles: 5
+  rooms: site/offices                  # every cycle rebuilds the office rooms: each office's material, held for the CEO to review
+  release: []                        # e.g. [[git, push]] after a fix or feature passes; nothing is pushed by default
+  commit: false                      # true: the workspace is committed as each run leaves it, as the organisation, so a
+                                     # check that reads git (verify:no-rewrite) measures one run; the record of its work
+tools: [ask_operator]

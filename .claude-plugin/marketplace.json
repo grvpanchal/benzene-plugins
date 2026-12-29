@@ -1,0 +1,14 @@
+{
+  "name": "benzene",
+  "owner": {"name": "grvpanchal", "url": "https://github.com/grvpanchal"},
+  "metadata": {"description": "Benzene: self-hosted agent cells whose work must pass the project's own checks", "version": "0.1.0"},
+  "plugins": [
+    {
+      "name": "benzene",
+      "source": "./plugins/benzene",
+      "description": "Set up and operate Benzene from Claude Code: /benzene:onboard, /benzene:setup, /benzene:run, /benzene:standards, /benzene:publish, /benzene:resonate, /benzene:inbox, /benzene:status, /benzene:doctor, /benzene:instruments, /benzene:live, /benzene:cluster, /benzene:sequence, /benzene:bza",
+      "version": "0.1.0",
+      "category": "agents"
+    }
+  ]
+}
